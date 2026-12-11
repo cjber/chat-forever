@@ -154,6 +154,7 @@ login:SetScript("OnEvent", function()
 	-- this same table, which Attach makes when they are missing and merges into when an older save has them.
 	ns.core.Attach(db)
 	ChatForeverCharDB = ChatForeverCharDB or {}
+	ns.ImportTweaksPlayers(ChatForeverCharDB, TweaksForeverCharDB)
 	-- Protected: the conflict check reads other addons' state, and an error there must not keep the settings page and
 	-- /chatforever (started below) from loading.
 	ns.core.SafeCall("startup", ns.RefreshConflicts)

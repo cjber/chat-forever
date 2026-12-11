@@ -37,6 +37,19 @@ do
 	local fresh = {}
 	assert(ns.ImportTweaks(fresh, nil), "an absent Tweaks Forever still marks the first load")
 	assert(next(fresh) ~= nil and fresh.importedFromTweaks == true, "and copies no setting")
+
+	-- This character's player records come once; a later Tweaks record is not read again.
+	local tweaksChar = { chatPlayers = { thrall = { grouped = 1 } } }
+	local char = {}
+	ns.ImportTweaksPlayers(char, tweaksChar)
+	assert(char.chatPlayers.thrall.grouped == 1, "the player records are copied")
+	assert(char.importedFromTweaks == true, "the character copy is remembered")
+	tweaksChar.chatPlayers = { jaina = { grouped = 2 } }
+	ns.ImportTweaksPlayers(char, tweaksChar)
+	assert(char.chatPlayers.jaina == nil, "a later Tweaks record is not copied")
+	local own = { chatPlayers = { varian = { grouped = 3 } } }
+	ns.ImportTweaksPlayers(own, { chatPlayers = { thrall = {} } })
+	assert(own.chatPlayers.thrall == nil and own.chatPlayers.varian, "a character's own records are kept")
 end
 
 -- Through Core/Core.lua's login: the saved variables are read before the feature defaults are filled.

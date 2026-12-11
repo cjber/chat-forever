@@ -1,6 +1,6 @@
 ### Added
 
-- **Chat Forever arrives with every option off.** The chat fixes that lived in Tweaks Forever now have their own addon, with the same options, defaults and tooltips. On first load it copies the player's current chat settings from Tweaks Forever once, so nothing is lost.
+- **Chat Forever arrives with every option off.** The chat fixes that lived in Tweaks Forever now have their own addon, with the same options, defaults and tooltips. On first load it copies the player's current chat settings, and each character's record of players grouped or whispered with, from Tweaks Forever once, so nothing is lost.
 - **Short channel names.** Numbered channels and fixed headers show their short form, and a channel name stays clickable.
 - **Class colours and levels.** Names take their class colour, with the level after the name when the game knows it exactly.
 - **Item icons in chat.** Item links get a small picture of the item; other links are left alone.

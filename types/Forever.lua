@@ -57,3 +57,6 @@ function ChatEdit_CustomTabPressed(editBox) end
 -- Tweaks Forever's account saved variables, read once for the chat settings this addon took over.
 ---@type table<string, any>?
 TweaksForeverDB = nil
+-- Tweaks Forever's per-character saved variables, read once for this character's player records.
+---@type table<string, any>?
+TweaksForeverCharDB = nil

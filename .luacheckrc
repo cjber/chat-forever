@@ -69,6 +69,7 @@ read_globals = {
 	"SettingsPanel",
 	"TIMESTAMPS_LABEL",
 	"TweaksForeverDB",
+	"TweaksForeverCharDB",
 	"UIErrorsFrame",
 	"UIParent",
 	"UnitExists",

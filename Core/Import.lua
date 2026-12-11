@@ -55,3 +55,17 @@ function ns.ImportTweaks(db, source)
 	db[FLAG] = true
 	return true
 end
+
+-- Copy this character's player records (the "Grouped with you" line and the player card read them) from Tweaks
+-- Forever once, the same way: a character that already has its own records, or has looked before, keeps them.
+---@param char table this addon's per-character saved variables
+---@param source table<string, any>? the other addon's per-character saved variables
+function ns.ImportTweaksPlayers(char, source)
+	if type(char) ~= "table" or char[FLAG] then
+		return
+	end
+	if char.chatPlayers == nil and type(source) == "table" and type(source.chatPlayers) == "table" then
+		char.chatPlayers = source.chatPlayers
+	end
+	char[FLAG] = true
+end
