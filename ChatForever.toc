@@ -29,6 +29,7 @@ Locales\zhTW.lua
 Core\ForeverRequire.lua
 Core\Require.lua
 Core\Secret.lua
+Data\Credits.lua
 Core\Import.lua
 Core\Core.lua
 Core\Report.lua
@@ -49,5 +50,4 @@ Chat\UnreadCount.lua
 Chat\LastGrouped.lua
 Chat\PlayerCard.lua
 Chat\BagLinks.lua
-Data\Credits.lua
 UI\Settings.lua
