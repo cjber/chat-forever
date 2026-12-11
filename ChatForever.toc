@@ -1,0 +1,53 @@
+## Interface: 16001
+## Title: Chat Forever
+## Notes: Optional chat fixes: short channel names, class colours and levels, item icons, mentions, web links and whisper tabs.
+## Author: cjber
+## Version: @project-version@
+## Category: Chat
+## IconTexture: Interface\Icons\INV_Letter_15
+## X-Forever-Icon: Interface\Icons\INV_Letter_15
+## OptionalDeps: ForeverCore
+## AddonCompartmentFunc: ChatForever_OnAddonCompartmentClick
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/cjber/chat-forever
+## X-Donate: https://github.com/sponsors/cjber
+## X-Forever-Core: v1.18.8
+## SavedVariables: ChatForeverDB
+## SavedVariablesPerCharacter: ChatForeverCharDB
+## X-Forever-Core-Embed: 1
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\frFR.lua
+Locales\koKR.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Core\ForeverRequire.lua
+Core\Require.lua
+Core\Secret.lua
+Core\Import.lua
+Core\Core.lua
+Core\Report.lua
+UI\Art.lua
+UI\Keys.lua
+Chat\Shared.lua
+Chat\ShortNames.lua
+Chat\ClassLevels.lua
+Chat\Timestamps.lua
+Chat\FoldRepeats.lua
+Chat\ItemIcons.lua
+Chat\Mentions.lua
+Chat\WebLinks.lua
+Chat\History.lua
+Chat\PlayerRecord.lua
+Chat\WhisperTabs.lua
+Chat\UnreadCount.lua
+Chat\LastGrouped.lua
+Chat\PlayerCard.lua
+Chat\BagLinks.lua
+Data\Credits.lua
+UI\Settings.lua

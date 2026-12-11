@@ -1,0 +1,34 @@
+{
+  "policy": "Only explicit reviewed phrase-to-widget FontObject contracts are checked. Dynamic chat lines, tooltips, settings rows and menus have no coverage claim.",
+  "producers": [
+    {
+      "source": "Chat/WebLinks.lua",
+      "sha256": "8eed0bd2c4dcd7d74ab700961c9820176900ea81533a00f5c9d2f8425136f1f0",
+      "review": "Read Box, Copy and the filter. The copy box's title is the template's TitleText (GameFontNormal) or, without one, our own font string created with GameFontNormal. The hint below the edit box is created with GameFontDisableSmall and SetText is called once with the Escape phrase. Neither text is set again. The address shown in the edit box is dynamic and excluded.",
+      "bindings": [
+        {
+          "font": "GameFontNormal",
+          "widget": "Box title",
+          "phrase": "Copy link"
+        },
+        {
+          "font": "GameFontDisableSmall",
+          "widget": "Box hint",
+          "phrase": "Press Escape to close."
+        }
+      ]
+    },
+    {
+      "source": "Chat/BagLinks.lua",
+      "sha256": "638d58639d718bd0b0b78da87dc8016fdcd8c0d470f677854fa4151904706688",
+      "review": "Read List, Draw and the selection callbacks. The list's title is created with GameFontNormalSmall and SetText is called once with the bags phrase. Row names are item data and are coloured by quality, not bound here. The eight rows' text uses GameFontHighlight but shows dynamic item names only.",
+      "bindings": [
+        {
+          "font": "GameFontNormalSmall",
+          "widget": "List title",
+          "phrase": "In your bags"
+        }
+      ]
+    }
+  ]
+}
