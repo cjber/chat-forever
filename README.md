@@ -1,1 +1,103 @@
-# Chat Forever
+<h1 align="center">Chat Forever</h1>
+
+<p align="center">
+Optional chat fixes for WoW: Forever that look like they came with the game.<br>
+<a href="https://github.com/cjber/chat-forever/actions/workflows/ci.yml"><img src="https://github.com/cjber/chat-forever/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/cjber/chat-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/chat-forever" alt="Latest release"></a>
+</p>
+
+Chat Forever changes the chat window only where you ask it to. Every option is off until you turn it on under
+Options > AddOns > Chat Forever.
+
+## Features
+
+- **Short channel names.** Numbered channels show just their name, so `[2. Trade - City]` reads `[Trade]` and `[4. LookingForGroup]` reads `[LFG]`. Guild, officer, party, raid, instance and raid warning lines read `[G]`, `[O]`, `[P]`, `[PL]`, `[R]`, `[RL]`, `[RW]`, `[I]` and `[IL]`. Clicking a channel name still works.
+- **Class colours and levels.** Player names take their class colour, and the level follows in grey when the game knows it exactly from your group, guild, friends, `/who`, your target or the player under your mouse.
+- **Chat timestamps.** A row opens the game's own Chat Timestamps setting, where you pick the format or turn it off. Chat Forever does not change timestamps itself.
+- **Item icons in chat.** A small picture of the item appears before each item link in chat. Quest, spell and other links are left alone.
+- **Fold repeated messages.** When the same player posts the same text in the same chat within two minutes, the earlier line is removed and the new line ends with a grey count, such as `x3`.
+- **Mention marker.** A line from another player that names your character as a whole word gets a small chat icon at its start and your name in the game's normal colour. No sound plays.
+- **Clickable web links.** A web address in chat shows as a light blue link. Clicking it opens a small box with the address selected, ready to copy.
+- **Whisper tabs.** Every person who whispers you gets their own tab, using the game's own New Whispers setting. Turning this off puts your previous setting back.
+- **Unread whispers on tabs.** A whisper tab you are not reading shows how many whispers have arrived since you last opened it, such as `Thrall (3)`.
+- **Last grouped with.** A whisper window starts with a grey line saying when you last grouped with that player and where, from what this character has seen.
+- **Player card on hover.** Hovering a player's name shows their level, race and class when the game knows them, their guild and zone, when you last grouped with them, and how many whispers you have exchanged.
+- **Link items from your bags.** Type `[` and a few letters in any chat box to list matching bag items. Up and Down or Tab and Shift-Tab choose one, Enter puts the link in and sends the line, and a click puts it in so you can keep typing.
+- **Chat history after a reload.** The last 200 lines of each chat window come back after a reload or logging out, above a Before your `/reload` line. Kept for this character only, and lines the game keeps secret are left out.
+
+## Install
+
+1. Download the latest [release](https://github.com/cjber/chat-forever/releases/latest).
+2. Extract `ChatForever` into `World of Warcraft/_forever_/Interface/AddOns/`.
+3. Start the game, or type `/reload` if you are already in it.
+
+ForeverCore is bundled in the release. You do not need to install it separately.
+
+## Usage
+
+Open the settings with `/chatforever`, the addon compartment, or Options > AddOns > Chat Forever.
+
+- `/chatforever` opens the settings.
+- `/chatforever report` shows a report to copy into a bug report.
+- `/chatforever issue` opens a ready-made GitHub issue.
+
+For a bug report, paste `/chatforever report`. The report shows which chat options differ from their defaults and which
+are standing down for another addon.
+
+Translated into German, Spanish, French, Korean, Portuguese, Russian and Chinese. Corrections are welcome through the
+[translation form](https://github.com/cjber/chat-forever/issues/new?template=translation.yml).
+
+## Works alongside
+
+Chat Forever stands down for the addons that already do the same job, and names them in the setting's tooltip:
+
+- **Prat 3.0** for short names, class colours, item icons, folded repeats, mentions, web links, whisper tabs, unread counts, last grouped, chat history.
+- **Chattynator** for short names and chat history.
+- **WIM** for whisper tabs, unread counts and last grouped.
+
+The bag item picker has no conflict: Prat completes player names and commands, not bag items, so the two run together.
+
+<div align="center">
+
+## The Forever addons
+
+Each one works on its own, and they work together when you install more than one.
+
+| Addon | What it does | Issues |
+|---|---|---|
+| [Shortest Path Forever](https://www.curseforge.com/wow/addons/shortest-path-forever) | Plans journeys on foot, by air, by sea and through portals, with directions in the tracker. | [Issues](https://github.com/cjber/shortest-path-forever/issues) |
+| [Adventure Guide Forever](https://www.curseforge.com/wow/addons/adventure-guide-forever) | Suggests quests for your level and routes you from one to the next. | [Issues](https://github.com/cjber/adventure-guide-forever/issues) |
+| [SkillUp Forever](https://www.curseforge.com/wow/addons/skillup-forever) | Shows skill-up chances, recipe costs and levelling routes in the Professions window. | [Issues](https://github.com/cjber/skillup-forever/issues) |
+| [Legacy Forever](https://www.curseforge.com/wow/addons/legacy-forever) | Shows your unfinished Legacy challenges on the world map and tracks the ones you choose. | [Issues](https://github.com/cjber/legacy-forever/issues) |
+| [Tweaks Forever](https://www.curseforge.com/wow/addons/tweaks-forever) | Adds quest automation, rare alerts and merchant options to the game's settings. | [Issues](https://github.com/cjber/tweaks-forever/issues) |
+| [Field Guide Forever](https://www.curseforge.com/wow/addons/field-guide-forever) | Keeps a cosmetic journal of the creatures you kill, zone by zone. | [Issues](https://github.com/cjber/field-guide-forever/issues) |
+| [Commissions Forever](https://www.curseforge.com/wow/addons/commissions-forever) | Lists your commission turn-ins, the materials in your bags and the next NPC to visit. | [Issues](https://github.com/cjber/commissions-forever/issues) |
+| [Macro Assist Forever](https://www.curseforge.com/wow/addons/macro-assist-forever) | Adds a macro window with every macro in one list, a mono editor with live checks, and history. | [Issues](https://github.com/cjber/macro-assist-forever/issues) |
+
+Bug reports, feature requests and pull requests are welcome on each addon's GitHub. Everyone whose report or idea ships is thanked by name on the Thanks page in game, in the store page and in the changelog, unless they ask not to be.
+
+For help, ideas and each day's release notes, join [cjber's Workshop on Discord](https://discord.gg/FpHugGxRJY).
+
+</div>
+
+## Development
+
+```sh
+python3 tools/doctor.py
+python3 tools/gate.py
+```
+
+The gate runs StyLua, luacheck, the offline specs, the asset and copy rules, and the changelog check. CI runs the same
+checks plus LuaLS, the client simulator, actionlint, zizmor and gitleaks.
+
+## Credits
+
+<!-- forever-credits:start -->
+
+Thanks to everyone who reports a bug or asks for a feature.
+
+<!-- forever-credits:end -->
+
+## Licence
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
