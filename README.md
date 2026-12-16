@@ -2,8 +2,8 @@
 
 <p align="center">
 Optional chat fixes for WoW: Forever that look like they came with the game.<br>
-<a href="https://github.com/cjber/chat-forever/actions/workflows/ci.yml"><img src="https://github.com/cjber/chat-forever/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<a href="https://github.com/cjber/chat-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/chat-forever" alt="Latest release"></a>
+<a href="https://github.com/cjber/natter-forever/actions/workflows/ci.yml"><img src="https://github.com/cjber/natter-forever/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<a href="https://github.com/cjber/natter-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/natter-forever" alt="Latest release"></a>
 </p>
 
 Natter Forever changes the chat window only where you ask it to. Every option is off until you turn it on under
@@ -27,7 +27,7 @@ Options > AddOns > Natter Forever.
 
 ## Install
 
-1. Download the latest [release](https://github.com/cjber/chat-forever/releases/latest).
+1. Download the latest [release](https://github.com/cjber/natter-forever/releases/latest).
 2. Extract `NatterForever` into `World of Warcraft/_forever_/Interface/AddOns/`.
 3. Start the game, or type `/reload` if you are already in it.
 
@@ -45,7 +45,7 @@ For a bug report, paste `/natterforever report`. The report shows which chat opt
 are standing down for another addon.
 
 Translated into German, Spanish, French, Korean, Portuguese, Russian and Chinese. Corrections are welcome through the
-[translation form](https://github.com/cjber/chat-forever/issues/new?template=translation.yml).
+[translation form](https://github.com/cjber/natter-forever/issues/new?template=translation.yml).
 
 ## Works alongside
 

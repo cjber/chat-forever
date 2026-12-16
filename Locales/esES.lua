@@ -1,4 +1,4 @@
--- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/chat-forever/issues/new?template=translation.yml
+-- Machine translated (2026-10-16); corrections welcome: https://github.com/cjber/natter-forever/issues/new?template=translation.yml
 ---@type string, CFNamespace
 local _, ns = ...
 if GetLocale() ~= "esES" then
