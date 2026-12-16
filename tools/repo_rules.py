@@ -2,10 +2,10 @@
 """Check the rules this repository holds that no linter covers. CI runs it in the `project-rules` job.
 
 - `setting-callback-outside-core`: `Settings.SetOnValueChangedCallback` is called only from Core/Core.lua's
-  `ns.OnSettingChanged(key, fn)`. A feature file that restates the `"ChatForever_" .. key` variable by hand
+  `ns.OnSettingChanged(key, fn)`. A feature file that restates the `"NatterForever_" .. key` variable by hand
   registers a callback that never fires when the key is misspelt. Specs and annotations stub the API.
 - `chat-alert`: chat output goes through `ns.Print` in Core/Core.lua only, and every call is one CHAT_REPLIES names.
-  Chat Forever has no chat output of its own, so the list is empty.
+  Natter Forever has no chat output of its own, so the list is empty.
 - `unit-event-for-every-unit`: a `UNIT_*` event is registered with
   `RegisterUnitEvent`. `ns.On` or `RegisterEvent` registers it for every unit, so in a raid each party, raid and
   nameplate unit wakes the addon to be ignored. Every quoted `UNIT_*` name must sit in that call or be

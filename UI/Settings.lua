@@ -6,7 +6,7 @@ if ns.broken then
 end
 local L = ns.L
 
--- Options → AddOns → Chat Forever: one stock page, under the same headings Tweaks Forever's Chat page used. A
+-- Options → AddOns → Natter Forever: one stock page, under the same headings Tweaks Forever's Chat page used. A
 -- feature another addon already handles is greyed out, its tooltip naming that addon.
 -- Every row goes in through Settings.RegisterInitializer, which inserts it from Blizzard's secure delegate.
 -- Settings.CreateCheckbox and layout:AddInitializer insert from our code instead, and the settings search reads every
@@ -98,7 +98,7 @@ local LAYOUT = {
 }
 
 ns.Init(function()
-	local category = Settings.RegisterVerticalLayoutCategory("Chat Forever")
+	local category = Settings.RegisterVerticalLayoutCategory("Natter Forever")
 	local sections = {}
 	for _, feature in ipairs(ns.features) do
 		sections[feature.section] = sections[feature.section] or {}
@@ -129,8 +129,8 @@ ns.Init(function()
 	local function Open()
 		ForeverCore.OpenSettingsPanel(category:GetID())
 	end
-	SLASH_CHATFOREVER1 = "/chatforever"
-	-- `/chatforever report` shows the report to copy into a bug report; `/chatforever issue` opens the issue writer.
+	SLASH_NATTERFOREVER1 = "/natterforever"
+	-- `/natterforever report` shows the report to copy into a bug report; `/natterforever issue` opens the issue writer.
 	-- Anything else opens the settings.
 	local function Slash(message)
 		local command = strtrim(message or ""):lower()
@@ -139,9 +139,9 @@ ns.Init(function()
 		end
 		Open()
 	end
-	SlashCmdList.CHATFOREVER = function(message)
+	SlashCmdList.NATTERFOREVER = function(message)
 		ns.core.SafeCall("slash command", Slash, message)
 	end
 	-- The minimap's addon compartment calls this by name (## AddonCompartmentFunc).
-	ChatForever_OnAddonCompartmentClick = Open
+	NatterForever_OnAddonCompartmentClick = Open
 end)

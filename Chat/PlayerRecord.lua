@@ -9,7 +9,7 @@ local Chat = ns.Chat
 
 -- The addon's own record of the players this character has grouped or whispered with. The whisper window's
 -- "Grouped with you" line and the player card read it; a group change and a whisper write it. It lives in
--- ChatForeverCharDB because a group or a whisper belongs to the character who met the player.
+-- NatterForeverCharDB because a group or a whisper belongs to the character who met the player.
 --
 -- Nothing here is sent anywhere and nothing is inferred: a player with no record has no line and no card field.
 -- The name is the key, case-folded, because the client upper-cases a whisper window's target
@@ -44,7 +44,7 @@ end
 -- This character's records, created on the first write.
 ---@return table<string, CFChatPlayer>?
 local function Store()
-	local db = ChatForeverCharDB
+	local db = NatterForeverCharDB
 	if type(db) ~= "table" then
 		return nil
 	end
@@ -88,7 +88,7 @@ end
 ---@return CFChatPlayer?
 function Record.Get(name)
 	local key = Key(name)
-	local players = type(ChatForeverCharDB) == "table" and ChatForeverCharDB.chatPlayers
+	local players = type(NatterForeverCharDB) == "table" and NatterForeverCharDB.chatPlayers
 	if not (key and type(players) == "table") then
 		return nil
 	end

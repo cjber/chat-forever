@@ -4,13 +4,15 @@ exclude_files = { "forever-core/**", "tools/.cache/**", ".release/**", ".types/*
 ignore = { "212/_.*" } -- unused args prefixed with _
 globals = {
 	"ChatEdit_CustomTabPressed",
-	"ChatForeverDB",
-	"ChatForeverCharDB",
-	"ChatForever_OnAddonCompartmentClick",
-	"SLASH_CHATFOREVER1",
+	"NatterForeverDB",
+	"NatterForeverCharDB",
+	"NatterForever_OnAddonCompartmentClick",
+	"SLASH_NATTERFOREVER1",
 	"SlashCmdList",
 }
 read_globals = {
+	"ChatForeverDB",
+	"ChatForeverCharDB",
 	"CreateSecureDelegate",
 	"Ambiguate",
 	"AutoCompleteBox",

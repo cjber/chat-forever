@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Chat Forever is a WoW: Forever addon (Interface 16001) that brings optional chat fixes to the game's own chat
+Natter Forever is a WoW: Forever addon (Interface 16001) that brings optional chat fixes to the game's own chat
 window: short channel names, class colours and levels, item icons, folded repeats, mentions, clickable web links,
 whisper tabs with an unread count, a last-grouped line, a player card and a bag item picker. Every option is off until
 the player turns it on. It needs ForeverCore (declared in `## OptionalDeps` so it can load and explain a missing core;
@@ -24,7 +24,7 @@ commit edits `CHANGELOG.md` (`python3 tools/changelog.py release X.Y.Z`). Releas
 ## Layout
 
 - `Core/Core.lua` has `ns.Feature`/`ns.On`/`ns.Init`; every feature file registers through it, naming its settings
-  page and heading (`UI/Settings.lua` lists them in order). A new file goes in `ChatForever.toc` or never runs (Lua 5.1,
+  page and heading (`UI/Settings.lua` lists them in order). A new file goes in `NatterForever.toc` or never runs (Lua 5.1,
   no `require`).
 - `Chat/` holds the feature modules and `Chat/Shared.lua`, the one place the client's message-filter seam and the
   docked chat frames are reached. `UI/`: settings, `UI/Art.lua`, `UI/Keys.lua`. `Core/`: startup, the shared warning,
@@ -55,7 +55,7 @@ commit edits `CHANGELOG.md` (`python3 tools/changelog.py release X.Y.Z`). Releas
 
 The flows players rely on, each walked by a scenario that must stay green (WFA-41).
 
-- The player types `/chatforever` and the Chat Forever page opens under Options > AddOns with its three headings and an option row per chat fix.
+- The player types `/natterforever` and the Natter Forever page opens under Options > AddOns with its three headings and an option row per chat fix.
   `tests/sim/settings_scenario.lua`
 - The player turns a chat fix on, reloads the client, and finds it still on with its saved value.
   `tests/sim/settings_reload_scenario.lua`

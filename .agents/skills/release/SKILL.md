@@ -1,9 +1,9 @@
 ---
 name: release
-description: "Prepare, publish and verify a complete Chat Forever release. Use for /release or cutting a release, including data, README and store copy, screenshots, CurseForge and client installation."
+description: "Prepare, publish and verify a complete Natter Forever release. Use for /release or cutting a release, including data, README and store copy, screenshots, CurseForge and client installation."
 ---
 
-# Release Chat Forever
+# Release Natter Forever
 
 Run from the repository root. Read `AGENTS.md`, then the suite skills in `cjber/forever-core`
 (`.agents/skills/wow-forever-addon` and `.agents/skills/wow-addon-publish`).
@@ -70,7 +70,7 @@ authorization. A preparation-only request ends before tags or uploads.
    and `tools/release_check.py` refuses without one. Read it with
    `gh api repos/cjber/chat-forever/commits/<full sha>/statuses </dev/null`. A missing or pending status
    means the release is waiting; a failing one blocks it until fixed.
-10. Inspect `.github/workflows/release.yml`, `.pkgmeta` and `ChatForever.toc`.
+10. Inspect `.github/workflows/release.yml`, `.pkgmeta` and `NatterForever.toc`.
     Confirm `X-Curse-Project-ID`, interface and dependencies are right.
     Check secret names with `gh secret list`: `CF_API_KEY`
     must be present; never print their values. Create a new signed `vX.Y.Z`

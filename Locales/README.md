@@ -13,4 +13,4 @@ To correct a line, edit `Locales/<locale>.lua` and open a pull request, or paste
 
 To add a language the client offers, copy `phrases.txt` to `<locale>.lua`, set the locale in its `GetLocale()` line,
 translate the text on the right of each line and delete the lines you would rather leave in English. Then add
-`Locales\<locale>.lua` to `ChatForever.toc` straight after `Locales\enUS.lua` and open a pull request.
+`Locales\<locale>.lua` to `NatterForever.toc` straight after `Locales\enUS.lua` and open a pull request.

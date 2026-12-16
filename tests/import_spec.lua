@@ -3,7 +3,7 @@
 -- made here. The defaults still fill every key the copy did not provide.
 
 local function Load(env, ns)
-	setfenv(assert(loadfile("Core/Import.lua")), env)("ChatForever", ns)
+	setfenv(assert(loadfile("Core/Import.lua")), env)("NatterForever", ns)
 end
 
 -- The module on its own: a source table copies its named keys and saves values, a missing one copies nothing, and the
@@ -57,9 +57,9 @@ do
 	local events = {}
 	local attached
 	local env = setmetatable({
-		ChatForeverDB = nil,
+		NatterForeverDB = nil,
 		TweaksForeverDB = { chatShortNames = true, chatItemIcons = false, chatClassColorSaved = "1" },
-		ChatForeverCharDB = nil,
+		NatterForeverCharDB = nil,
 		C_AddOns = {
 			IsAddOnLoaded = function()
 				return false
@@ -107,7 +107,7 @@ do
 	-- A login as the client runs it: every addon file loads, registers its features, then PLAYER_LOGIN fires.
 	local function Login()
 		Load(env, ns)
-		setfenv(assert(loadfile("Core/Core.lua")), env)("ChatForever", ns)
+		setfenv(assert(loadfile("Core/Core.lua")), env)("NatterForever", ns)
 		ns.Feature({
 			key = "chatShortNames",
 			category = "Chat",
@@ -133,27 +133,41 @@ do
 	end
 	Login()
 
-	assert(env.ChatForeverDB.chatShortNames == true, "login copies a switched-on option")
-	assert(env.ChatForeverDB.chatItemIcons == false, "and keeps a switched-off one off")
-	assert(env.ChatForeverDB.chatWebLinks == false, "a setting Tweaks never saved takes this addon's default")
-	assert(env.ChatForeverDB.chatClassColorSaved == "1", "the saved class colour value comes with it")
-	assert(env.ChatForeverDB.importedFromTweaks == true, "login remembers the import")
-	assert(attached == env.ChatForeverDB, "the shared services read the same table")
-	assert(type(env.ChatForeverCharDB) == "table", "the per-character table exists even when empty")
+	assert(env.NatterForeverDB.chatShortNames == true, "login copies a switched-on option")
+	assert(env.NatterForeverDB.chatItemIcons == false, "and keeps a switched-off one off")
+	assert(env.NatterForeverDB.chatWebLinks == false, "a setting Tweaks never saved takes this addon's default")
+	assert(env.NatterForeverDB.chatClassColorSaved == "1", "the saved class colour value comes with it")
+	assert(env.NatterForeverDB.importedFromTweaks == true, "login remembers the import")
+	assert(attached == env.NatterForeverDB, "the shared services read the same table")
+	assert(type(env.NatterForeverCharDB) == "table", "the per-character table exists even when empty")
 
 	-- A /reload keeps the saved values, and a change made in Tweaks after the copy is not read again.
 	env.TweaksForeverDB.chatShortNames = false
 	env.TweaksForeverDB.chatWebLinks = true
 	Login()
-	assert(env.ChatForeverDB.chatShortNames == true, "a later Tweaks change does not overwrite this addon")
-	assert(env.ChatForeverDB.chatWebLinks == false, "and a newly saved Tweaks key is not copied")
+	assert(env.NatterForeverDB.chatShortNames == true, "a later Tweaks change does not overwrite this addon")
+	assert(env.NatterForeverDB.chatWebLinks == false, "and a newly saved Tweaks key is not copied")
+
+	-- Saved settings from the first name, Chat Forever, move across once, and only when they are this addon's.
+	env.NatterForeverDB = nil
+	env.ChatForeverDB = { chatShortNames = true, chatWebLinks = true, importedFromTweaks = true }
+	Login()
+	assert(env.NatterForeverDB.chatWebLinks == true, "the old name's saved option comes across")
+	assert(env.NatterForeverDB.movedFromChatForever == true, "the move is remembered")
+	env.ChatForeverDB.chatWebLinks = false
+	Login()
+	assert(env.NatterForeverDB.chatWebLinks == true, "a later change under the old name is not copied again")
+	env.NatterForeverDB = nil
+	env.ChatForeverDB = { someOtherAddonsKey = true }
+	Login()
+	assert(env.NatterForeverDB.someOtherAddonsKey == nil, "another addon's table of the same name is left alone")
 
 	-- A fresh install without Tweaks Forever: nothing to copy, the defaults fill in, and the first load is recorded.
-	env.ChatForeverDB = nil
+	env.NatterForeverDB = nil
 	env.TweaksForeverDB = nil
 	Login()
-	assert(env.ChatForeverDB.importedFromTweaks == true, "an absent Tweaks Forever is a no-op with the flag set")
-	assert(env.ChatForeverDB.chatShortNames == false, "every option starts off")
+	assert(env.NatterForeverDB.importedFromTweaks == true, "an absent Tweaks Forever is a no-op with the flag set")
+	assert(env.NatterForeverDB.chatShortNames == false, "every option starts off")
 end
 
 print("import: ok")

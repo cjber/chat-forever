@@ -98,7 +98,7 @@ function Model.Save()
 	if not ns.Active(KEY) then
 		return
 	end
-	local db = ChatForeverCharDB
+	local db = NatterForeverCharDB
 	if type(db) ~= "table" then
 		return
 	end
@@ -136,10 +136,10 @@ function Model.Replay()
 		return
 	end
 	replayed = true
-	local db = type(ChatForeverCharDB) == "table" and ChatForeverCharDB.chatHistory
+	local db = type(NatterForeverCharDB) == "table" and NatterForeverCharDB.chatHistory
 	if not ns.Active(KEY) then
-		if type(ChatForeverCharDB) == "table" then
-			ChatForeverCharDB.chatHistory = nil
+		if type(NatterForeverCharDB) == "table" then
+			NatterForeverCharDB.chatHistory = nil
 		end
 		return
 	end
@@ -179,8 +179,8 @@ ns.On("PLAYER_ENTERING_WORLD", function()
 	end
 end)
 ns.OnSettingChanged(KEY, function()
-	if not ns.Active(KEY) and type(ChatForeverCharDB) == "table" then
-		ChatForeverCharDB.chatHistory = nil
+	if not ns.Active(KEY) and type(NatterForeverCharDB) == "table" then
+		NatterForeverCharDB.chatHistory = nil
 	end
 end)
 

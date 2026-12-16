@@ -8,7 +8,7 @@ local function Namespace(sim)
 			ns = entry.ns
 		end
 	end
-	return assert(ns, "Chat Forever loaded")
+	return assert(ns, "Natter Forever loaded")
 end
 
 scenario("Chat settings from Tweaks Forever are imported once", function(sim)

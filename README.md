@@ -1,4 +1,4 @@
-<h1 align="center">Chat Forever</h1>
+<h1 align="center">Natter Forever</h1>
 
 <p align="center">
 Optional chat fixes for WoW: Forever that look like they came with the game.<br>
@@ -6,14 +6,14 @@ Optional chat fixes for WoW: Forever that look like they came with the game.<br>
 <a href="https://github.com/cjber/chat-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/chat-forever" alt="Latest release"></a>
 </p>
 
-Chat Forever changes the chat window only where you ask it to. Every option is off until you turn it on under
-Options > AddOns > Chat Forever.
+Natter Forever changes the chat window only where you ask it to. Every option is off until you turn it on under
+Options > AddOns > Natter Forever.
 
 ## Features
 
 - **Short channel names.** Numbered channels show just their name, so `[2. Trade - City]` reads `[Trade]` and `[4. LookingForGroup]` reads `[LFG]`. Guild, officer, party, raid, instance and raid warning lines read `[G]`, `[O]`, `[P]`, `[PL]`, `[R]`, `[RL]`, `[RW]`, `[I]` and `[IL]`. Clicking a channel name still works.
 - **Class colours and levels.** Player names take their class colour, and the level follows in grey when the game knows it exactly from your group, guild, friends, `/who`, your target or the player under your mouse.
-- **Chat timestamps.** A row opens the game's own Chat Timestamps setting, where you pick the format or turn it off. Chat Forever does not change timestamps itself.
+- **Chat timestamps.** A row opens the game's own Chat Timestamps setting, where you pick the format or turn it off. Natter Forever does not change timestamps itself.
 - **Item icons in chat.** A small picture of the item appears before each item link in chat. Quest, spell and other links are left alone.
 - **Fold repeated messages.** When the same player posts the same text in the same chat within two minutes, the earlier line is removed and the new line ends with a grey count, such as `x3`.
 - **Mention marker.** A line from another player that names your character as a whole word gets a small chat icon at its start and your name in the game's normal colour. No sound plays.
@@ -28,20 +28,20 @@ Options > AddOns > Chat Forever.
 ## Install
 
 1. Download the latest [release](https://github.com/cjber/chat-forever/releases/latest).
-2. Extract `ChatForever` into `World of Warcraft/_forever_/Interface/AddOns/`.
+2. Extract `NatterForever` into `World of Warcraft/_forever_/Interface/AddOns/`.
 3. Start the game, or type `/reload` if you are already in it.
 
 ForeverCore is bundled in the release. You do not need to install it separately.
 
 ## Usage
 
-Open the settings with `/chatforever`, the addon compartment, or Options > AddOns > Chat Forever.
+Open the settings with `/natterforever`, the addon compartment, or Options > AddOns > Natter Forever.
 
-- `/chatforever` opens the settings.
-- `/chatforever report` shows a report to copy into a bug report.
-- `/chatforever issue` opens a ready-made GitHub issue.
+- `/natterforever` opens the settings.
+- `/natterforever report` shows a report to copy into a bug report.
+- `/natterforever issue` opens a ready-made GitHub issue.
 
-For a bug report, paste `/chatforever report`. The report shows which chat options differ from their defaults and which
+For a bug report, paste `/natterforever report`. The report shows which chat options differ from their defaults and which
 are standing down for another addon.
 
 Translated into German, Spanish, French, Korean, Portuguese, Russian and Chinese. Corrections are welcome through the
@@ -49,7 +49,7 @@ Translated into German, Spanish, French, Korean, Portuguese, Russian and Chinese
 
 ## Works alongside
 
-Chat Forever stands down for the addons that already do the same job, and names them in the setting's tooltip:
+Natter Forever stands down for the addons that already do the same job, and names them in the setting's tooltip:
 
 - **Prat 3.0** for short names, class colours, item icons, folded repeats, mentions, web links, whisper tabs, unread counts, last grouped, chat history.
 - **Chattynator** for short names and chat history.

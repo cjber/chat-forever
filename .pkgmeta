@@ -1,4 +1,4 @@
-package-as: ChatForever
+package-as: NatterForever
 
 manual-changelog:
   filename: .release-notes.md

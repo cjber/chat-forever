@@ -205,7 +205,7 @@ local env = setmetatable({
 	LASTONLINE_MINUTES = "%d minutes",
 	LASTONLINE_HOURS = "%d hours",
 	LASTONLINE_DAYS = "%d days",
-	ChatForeverCharDB = {},
+	NatterForeverCharDB = {},
 	GRAY_FONT_COLOR = {
 		WrapTextInColorCode = function(_, text)
 			return "|cff808080" .. text .. "|r"
@@ -299,7 +299,7 @@ for _, path in ipairs({
 	"Chat/LastGrouped.lua",
 	"Chat/PlayerCard.lua",
 }) do
-	setfenv(assert(loadfile(path)), env)("ChatForever", ns)
+	setfenv(assert(loadfile(path)), env)("NatterForever", ns)
 end
 
 local function Fire(event, ...)
@@ -328,7 +328,7 @@ Fire("CHAT_MSG_WHISPER", whisper, "hi", "Thrall", "", "", "", "", 0, 0, "", 0, 1
 assert(whisperTab.text == untouchedTab, "a whisper tab is not labelled while the option is off")
 groupSize = 3
 Emit("GROUP_ROSTER_UPDATE")
-assert(env.ChatForeverCharDB.chatPlayers == nil, "no group is recorded while the option is off")
+assert(env.NatterForeverCharDB.chatPlayers == nil, "no group is recorded while the option is off")
 groupSize = 0
 tooltip:Reset()
 whisper:Fire("OnHyperlinkEnter", "player:Thrall:1:WHISPER:THRALL", "[Thrall]")
@@ -366,7 +366,7 @@ ns.ChatWhisperTabs.Sync()
 assert(cvars.whisperMode == "popout", "whisper tabs are on")
 assert(db.chatWhisperModeSaved == "inline", "the player's own mode is kept")
 
-setfenv(assert(loadfile("Chat/WhisperTabs.lua")), env)("ChatForever", ns)
+setfenv(assert(loadfile("Chat/WhisperTabs.lua")), env)("NatterForever", ns)
 ns.ChatWhisperTabs.Sync()
 assert(cvars.whisperMode == "popout", "a reload keeps whisper tabs on")
 assert(db.chatWhisperModeSaved == "inline", "our own popout never replaces the player's mode")
@@ -419,7 +419,7 @@ assert(whisperTab.text == "Thrall", "turning the option off puts the client's na
 
 -- The group record: every other player in the group, with the moment and the instance's name, never the player.
 db.chatLastGrouped = true
-env.ChatForeverCharDB.chatPlayers = nil
+env.NatterForeverCharDB.chatPlayers = nil
 groupSize = 3
 now = 1000
 Emit("GROUP_ROSTER_UPDATE")
@@ -483,7 +483,7 @@ assert(#offFrame.messages == 0, "the option off adds no line")
 -- The cap: 500 names, the oldest record dropped. A group update writes one record per member, so 501 events with
 -- one changing member leave the last 500.
 db.chatLastGrouped = true
-env.ChatForeverCharDB.chatPlayers = nil
+env.NatterForeverCharDB.chatPlayers = nil
 groupSize = 2
 for index = 1, 501 do
 	units.party1 = { name = "P" .. index, level = 1 }
@@ -491,7 +491,7 @@ for index = 1, 501 do
 	Emit("GROUP_ROSTER_UPDATE")
 end
 local kept = 0
-for _ in pairs(env.ChatForeverCharDB.chatPlayers) do
+for _ in pairs(env.NatterForeverCharDB.chatPlayers) do
 	kept = kept + 1
 end
 assert(kept == 500, "the record is capped at 500 names")
@@ -499,7 +499,7 @@ assert(ns.ChatPlayerRecord.Get("P1") == nil, "the oldest record is dropped")
 assert(ns.ChatPlayerRecord.Get("P501"), "the newest record is kept")
 
 -- A whole group written in the same second still keeps the record that triggered the sweep.
-env.ChatForeverCharDB.chatPlayers = nil
+env.NatterForeverCharDB.chatPlayers = nil
 now = 3000
 for index = 1, 501 do
 	ns.ChatPlayerRecord.Grouped("T" .. index, nil, now)
@@ -509,7 +509,7 @@ assert(ns.ChatPlayerRecord.Get("T501"), "the record being written survives a tie
 -- The player card: only fields the client or the record states, and only for a player: link.
 db.chatPlayerCard = true
 db.chatLastGrouped = true
-env.ChatForeverCharDB.chatPlayers = nil
+env.NatterForeverCharDB.chatPlayers = nil
 now = 1000 + 3 * 24 * 60 * 60
 ns.ChatPlayerRecord.Grouped("Thrall", "Deadmines", 1000)
 for _ = 1, 14 do
@@ -615,7 +615,7 @@ do
 	end
 	cvars.whisperMode = "inline"
 	cvarWrites = {}
-	setfenv(assert(loadfile("Chat/WhisperTabs.lua")), env)("ChatForever", early)
+	setfenv(assert(loadfile("Chat/WhisperTabs.lua")), env)("NatterForever", early)
 	AddonLoaded("Questie")
 	AddonLoaded("WeakAuras")
 	assert(#cvarWrites == 0, "an addon loading before login changes no whisper mode")

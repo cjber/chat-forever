@@ -363,7 +363,7 @@ function ns.Readable(value)
 end
 
 for _, path in ipairs({ "Chat/Shared.lua", "Chat/BagLinks.lua" }) do
-	setfenv(assert(loadfile(path)), env)("ChatForever", ns)
+	setfenv(assert(loadfile(path)), env)("NatterForever", ns)
 end
 
 local function Emit(event, ...)

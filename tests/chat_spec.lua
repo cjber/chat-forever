@@ -255,7 +255,7 @@ local env = setmetatable({
 		end
 		return widget
 	end,
-	ChatForeverCharDB = {},
+	NatterForeverCharDB = {},
 	Settings = { SOCIAL_CATEGORY_ID = 42 },
 	ForeverCore = {
 		OpenSettingsPanel = function(category, element)
@@ -321,7 +321,7 @@ for _, path in ipairs({
 	"Chat/WebLinks.lua",
 	"Chat/History.lua",
 }) do
-	setfenv(assert(loadfile(path)), env)("ChatForever", ns)
+	setfenv(assert(loadfile(path)), env)("NatterForever", ns)
 end
 
 local function RunTimers()
@@ -371,7 +371,7 @@ ns.ChatClassLevels.Sync()
 assert(#cvarWrites == 0, "syncing while off changes no class colour")
 docked[1]:AddMessage("line", 1, 1, 1)
 ns.ChatHistory.Save()
-assert(next(env.ChatForeverCharDB) == nil, "history saves nothing while off")
+assert(next(env.NatterForeverCharDB) == nil, "history saves nothing while off")
 
 -- Every option is its own feature, all in the Chat category and off by default. Timestamps is a link row.
 local expected = {
@@ -517,7 +517,7 @@ assert(cvars.chatClassColorOverride == "0", "class colours are forced on while t
 assert(db.chatClassColorSaved == "1", "the player's own value is kept")
 
 -- A /reload: fresh module state, the same saved variables.
-setfenv(assert(loadfile("Chat/ClassLevels.lua")), env)("ChatForever", ns)
+setfenv(assert(loadfile("Chat/ClassLevels.lua")), env)("NatterForever", ns)
 levels = ns.ChatClassLevels
 levels.Sync()
 assert(cvars.chatClassColorOverride == "0", "a reload keeps class colours on")
@@ -649,20 +649,21 @@ local urls = links.URLs("see https://example.com. and http://a.b/c now")
 assert(#urls == 2 and urls[1][1] == "https://example.com", "the trailing full stop is not part of the address")
 local linked = links.Linkify("see https://example.com now")
 assert(
-	linked:find("|Hchatforeverurl:https://example.com|h[https://example.com]|h", 1, true),
+	linked:find("|Hnatterforeverurl:https://example.com|h[https://example.com]|h", 1, true),
 	"the address becomes a link"
 )
 assert(links.Linkify("no address here") == "no address here", "plain text is untouched")
 db.chatWebLinks = true
 args = Pack(Fire("CHAT_MSG_SAY", docked[1], "see https://example.com", "Alice", "", "", "", "", 0, 0, "", 14))
-assert(args[1]:find("chatforeverurl", 1, true), "the chat filter links the address")
+assert(args[1]:find("natterforeverurl", 1, true), "the chat filter links the address")
 local copied
 local originalCopy = links.Copy
 links.Copy = function(url)
 	copied = url
 end
 assert(
-	linkHandlers.chatforeverurl("chatforeverurl:https://example.com", "text", { options = "https://example.com" }) == 2,
+	linkHandlers.natterforeverurl("natterforeverurl:https://example.com", "text", { options = "https://example.com" })
+		== 2,
 	"the link is handled"
 )
 assert(copied == "https://example.com", "the click copies the address")
@@ -670,7 +671,7 @@ links.Copy = originalCopy
 links.Copy("https://example.com")
 local box, editBox
 for _, widget in ipairs(madeFrames) do
-	if widget.name == "ChatForeverURLCopy" then
+	if widget.name == "NatterForeverURLCopy" then
 		box = widget
 	end
 	if widget.kind == "EditBox" then
@@ -707,21 +708,21 @@ docked = { saveFrame }
 Fire("CHAT_MSG_SAY", saveFrame, "first", "Alice", "", "", "", "", 0, 0, "", 0, 21)
 Fire("CHAT_MSG_SAY", saveFrame, "second", "Alice", "", "", "", "", 0, 0, "", 0, 22)
 history.Save()
-local saved = env.ChatForeverCharDB.chatHistory.ChatFrame4
+local saved = env.NatterForeverCharDB.chatHistory.ChatFrame4
 assert(#saved == 2, "the secret line is not saved")
 assert(saved[1].text == "first" and saved[2].text == "second", "saved lines keep their order")
 assert(saved[1].r == 0.1 and saved[1].g == 0.2 and saved[1].b == 0.3, "saved lines keep their colour")
 assert(saved[1].time == 500 and saved[2].time == 500, "saved lines keep the time they arrived")
 db.chatHistory = false
 history.Save()
-env.ChatForeverCharDB.chatHistory = nil
+env.NatterForeverCharDB.chatHistory = nil
 
 -- Replay once, above everything the client already printed: the oldest saved line at the top, then the newest
 -- saved line, then the divider, then the line that arrived during login.
 local replayFrame = Frame("ChatFrame4")
 replayFrame:AddMessage("login", 0.9, 0.9, 0.9, 5, 6, 7, "CHAT_MSG_SYSTEM", { [11] = 90 })
 docked = { replayFrame }
-env.ChatForeverCharDB.chatHistory = {
+env.NatterForeverCharDB.chatHistory = {
 	ChatFrame4 = {
 		{ text = "older", r = 1, g = 0, b = 0, time = 1 },
 		{ text = "newer", r = 0, g = 1, b = 0, time = 2 },
@@ -753,11 +754,11 @@ assert(opened and opened[1] == 42 and opened[2] == "Chat Timestamps", "the row o
 db.chatHistory = false
 local offFrame = Frame("ChatFrame4")
 docked = { offFrame }
-env.ChatForeverCharDB.chatHistory = { ChatFrame4 = { { text = "older", r = 1, g = 0, b = 0, time = 1 } } }
-setfenv(assert(loadfile("Chat/History.lua")), env)("ChatForever", ns)
+env.NatterForeverCharDB.chatHistory = { ChatFrame4 = { { text = "older", r = 1, g = 0, b = 0, time = 1 } } }
+setfenv(assert(loadfile("Chat/History.lua")), env)("NatterForever", ns)
 ns.ChatHistory.Replay()
 assert(#offFrame.messages == 0, "history off replays nothing")
-assert(env.ChatForeverCharDB.chatHistory == nil, "history off clears the saved lines")
+assert(env.NatterForeverCharDB.chatHistory == nil, "history off clears the saved lines")
 
 -- Before PLAYER_LOGIN the client fires ADDON_LOADED for every addon that loads after this one, while ns.db is still
 -- nil and ns.Init holds its startup functions (Core/Core.lua). Class colours read no saved setting then; login
@@ -785,7 +786,7 @@ do
 	end
 	cvars.chatClassColorOverride = "1"
 	cvarWrites = {}
-	setfenv(assert(loadfile("Chat/ClassLevels.lua")), env)("ChatForever", early)
+	setfenv(assert(loadfile("Chat/ClassLevels.lua")), env)("NatterForever", early)
 	AddonLoaded("Questie")
 	AddonLoaded("WeakAuras")
 	assert(#cvarWrites == 0, "an addon loading before login changes no class colour")

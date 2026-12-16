@@ -11,7 +11,7 @@ local env = setmetatable({
 	},
 }, { __index = _G })
 local ns = {}
-setfenv(assert(loadfile("UI/Art.lua")), env)("ChatForever", ns)
+setfenv(assert(loadfile("UI/Art.lua")), env)("NatterForever", ns)
 local Art = ns.Art
 
 assert(Art.Markup("tall", 16) == "|A:tall:16:14|a", "the width from the aspect")

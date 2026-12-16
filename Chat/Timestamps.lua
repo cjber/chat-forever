@@ -15,8 +15,8 @@ ns.Feature({
 	category = "Chat",
 	section = "Messages",
 	name = "Chat timestamps",
-	tooltip = "Opens the game's own Chat Timestamps setting, where you pick the format or turn it off. Chat "
-		.. "Forever does not change timestamps itself.",
+	tooltip = "Opens the game's own Chat Timestamps setting, where you pick the format or turn it off. "
+		.. "Natter Forever does not change timestamps itself.",
 	default = false,
 	buttonOnly = true,
 	buttonText = "Open",

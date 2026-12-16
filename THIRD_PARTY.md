@@ -1,6 +1,6 @@
 # Third-party inputs
 
-Everything Chat Forever is built from that it did not write itself: where each comes from, where its pin lives, its
+Everything Natter Forever is built from that it did not write itself: where each comes from, where its pin lives, its
 licence, and whether any of it reaches the zip players install. The addon itself is GPL-3.0-or-later ([LICENSE](LICENSE)).
 
 ## Ships in the zip
