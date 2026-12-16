@@ -9,7 +9,7 @@ A human correction replaces the machine line; in a file that then mixes the two,
 `python3 tools/check_locales.py` checks every file and prints its coverage.
 
 To correct a line, edit `Locales/<locale>.lua` and open a pull request, or paste the corrected lines into a
-[translation issue](https://github.com/cjber/chat-forever/issues/new?template=translation.yml) and I will add them.
+[translation issue](https://github.com/cjber/natter-forever/issues/new?template=translation.yml) and I will add them.
 
 To add a language the client offers, copy `phrases.txt` to `<locale>.lua`, set the locale in its `GetLocale()` line,
 translate the text on the right of each line and delete the lines you would rather leave in English. Then add

@@ -68,7 +68,7 @@ authorization. A preparation-only request ends before tags or uploads.
    primary checkout is clean main at that commit before proceeding.
 9. Confirm the smoke status. Every release needs a green `headless-smoke` commit status on the exact commit it ships,
    and `tools/release_check.py` refuses without one. Read it with
-   `gh api repos/cjber/chat-forever/commits/<full sha>/statuses </dev/null`. A missing or pending status
+   `gh api repos/cjber/natter-forever/commits/<full sha>/statuses </dev/null`. A missing or pending status
    means the release is waiting; a failing one blocks it until fixed.
 10. Inspect `.github/workflows/release.yml`, `.pkgmeta` and `NatterForever.toc`.
     Confirm `X-Curse-Project-ID`, interface and dependencies are right.
