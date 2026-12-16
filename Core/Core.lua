@@ -6,11 +6,11 @@ if ns.broken then
 end
 
 if ns.L then
-	ns.ReportTitle = ns.L["Chat Forever report"]
+	ns.ReportTitle = ns.L["Natter Forever report"]
 end
 
 -- The shared services, registered once: the report window's title, this addon's own report lines, and later the
--- journal and log that live in ChatForeverDB. Core/Report.lua defines the lines after this file loads, so they are
+-- journal and log that live in NatterForeverDB. Core/Report.lua defines the lines after this file loads, so they are
 -- read when the window opens.
 ns.core = ForeverCore.Register(addonName, {
 	title = ns.ReportTitle,
@@ -22,7 +22,7 @@ ns.core = ForeverCore.Register(addonName, {
 -- Hands the generated player credits to the shared Thanks page (WFA-31). An older core has no Credits module, and the
 -- addon loads as before.
 if type(ForeverCore.Credits) == "table" then
-	ns.core.SafeCall("credits", ForeverCore.Credits.Register, "Chat Forever", ns.Credits)
+	ns.core.SafeCall("credits", ForeverCore.Credits.Register, "Natter Forever", ns.Credits)
 end
 
 -- Features, in declaration order, and by key. Each is { key, category, name, tooltip, default, conflicts }, plus
@@ -90,7 +90,7 @@ end
 ---@return string
 function ns.SettingVariable(key)
 	assert(byKey[key], "unknown feature " .. key)
-	return "ChatForever_" .. key
+	return "NatterForever_" .. key
 end
 
 -- Run fn whenever the player changes a feature's setting.
@@ -104,8 +104,8 @@ end
 
 local handlers = {}
 local events = CreateFrame("Frame")
--- Each handler runs through ns.core.SafeCall: one that fails is kept for /chatforever report, reaches the game's error
--- handler, and doesn't stop the rest.
+-- Each handler runs through ns.core.SafeCall: one that fails is kept for /natterforever report, reaches the
+-- game's error handler, and doesn't stop the rest.
 events:SetScript("OnEvent", function(_, event, ...)
 	for _, fn in ipairs(handlers[event]) do
 		ns.core.SafeCall(event, fn, ...)
@@ -141,22 +141,24 @@ ns.On("ADDON_LOADED", function()
 	end
 end)
 login:SetScript("OnEvent", function()
-	local db = ChatForeverDB or {}
+	local db = NatterForeverDB or {}
+	ns.MoveFromChatForever(db, ChatForeverDB)
 	ns.ImportTweaks(db, TweaksForeverDB)
 	for _, feature in ipairs(ns.features) do
 		if db[feature.key] == nil then
 			db[feature.key] = feature.default
 		end
 	end
-	ChatForeverDB, ns.db = db, db
+	NatterForeverDB, ns.db = db, db
 	-- Attached once the saved variables and their defaults are in: what SafeCall recorded before this line arrives
 	-- with it, and a /reload keeps it. The journal and the log ring are ForeverCore's, under `errors` and `log` in
 	-- this same table, which Attach makes when they are missing and merges into when an older save has them.
 	ns.core.Attach(db)
-	ChatForeverCharDB = ChatForeverCharDB or {}
-	ns.ImportTweaksPlayers(ChatForeverCharDB, TweaksForeverCharDB)
+	NatterForeverCharDB = NatterForeverCharDB or {}
+	ns.MoveFromChatForever(NatterForeverCharDB, ChatForeverCharDB)
+	ns.ImportTweaksPlayers(NatterForeverCharDB, TweaksForeverCharDB)
 	-- Protected: the conflict check reads other addons' state, and an error there must not keep the settings page and
-	-- /chatforever (started below) from loading.
+	-- /natterforever (started below) from loading.
 	ns.core.SafeCall("startup", ns.RefreshConflicts)
 	ready = true
 	for _, fn in ipairs(pending) do

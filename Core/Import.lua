@@ -27,8 +27,27 @@ local KEYS = {
 -- The account saved values the class colour and whisper tab options keep beside their feature key.
 local SAVED = { "chatClassColorSaved", "chatWhisperModeSaved" }
 
--- True once this addon has looked for Tweaks Forever's saved settings. Kept in ChatForeverDB.
+-- True once this addon has looked for Tweaks Forever's saved settings. Kept in NatterForeverDB.
 local FLAG = "importedFromTweaks"
+
+-- This addon was first published as Chat Forever, with its saved variables in ChatForeverDB and ChatForeverCharDB.
+-- Another addon uses those names, so a table counts as this addon's only when it carries FLAG, which every login of
+-- the old name wrote. Copies what the new table lacks, once, and the flag stops a second copy.
+local MOVED = "movedFromChatForever"
+
+---@param db table this addon's saved variables, account or character
+---@param old table<string, any>? the global the old name saved, when its addon loaded this session
+function ns.MoveFromChatForever(db, old)
+	if type(db) ~= "table" or db[MOVED] or type(old) ~= "table" or not old[FLAG] then
+		return
+	end
+	for key, value in pairs(old) do
+		if db[key] == nil then
+			db[key] = value
+		end
+	end
+	db[MOVED] = true
+end
 
 -- Copy the player's current chat settings from Tweaks Forever the first time this addon loads, then remember that the
 -- copy happened so a later change there never overwrites a choice made here. A session without Tweaks Forever is a

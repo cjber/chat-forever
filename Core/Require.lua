@@ -15,6 +15,6 @@ local ready = ForeverCore ~= nil
 
 -- UI/Settings.lua's slash words; the pin gate (forever_tools.require_slash) keeps the two lists equal. A stopped
 -- addon still answers them with the line that names the fix, as its addon compartment entry does.
-ns.Slash = { key = "CHATFOREVER", "/chatforever" }
+ns.Slash = { key = "NATTERFOREVER", "/natterforever" }
 
 ns.ForeverRequire(ready, ns.Slash)

@@ -7,7 +7,7 @@ local function Namespace(sim)
 			ns = entry.ns
 		end
 	end
-	return assert(ns, "Chat Forever loaded")
+	return assert(ns, "Natter Forever loaded")
 end
 
 scenario("A chat option survives a reload", function(sim)
@@ -17,12 +17,12 @@ scenario("A chat option survives a reload", function(sim)
 	local ns = Namespace(sim)
 	assert(ns.db.chatWebLinks == false, "the option starts off")
 	ns.db.chatWebLinks = true
-	assert(G.ChatForeverDB.chatWebLinks == true, "the row writes the saved variable")
+	assert(G.NatterForeverDB.chatWebLinks == true, "the row writes the saved variable")
 
 	sim = sim:reload()
 	ns = Namespace(sim)
 	assert(ns.db.chatWebLinks == true, "a reload keeps the option on")
-	assert(G.ChatForeverDB.chatWebLinks == true, "the saved value is the one the player chose")
-	assert(G.ChatForeverDB.chatShortNames == false, "an option never turned on stays off")
+	assert(G.NatterForeverDB.chatWebLinks == true, "the saved value is the one the player chose")
+	assert(G.NatterForeverDB.chatShortNames == false, "an option never turned on stays off")
 	sim:expectNoErrors(ADDON)
 end)

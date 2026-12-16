@@ -13,7 +13,7 @@
 ---@field buttonOnly? boolean a row that is only this button, with no setting of its own
 ---@field buttonText? string the button's label, "Open" when absent
 
--- Another addon already doing a feature's job. Chat Forever names the addon; `when` narrows the conflict to one of
+-- Another addon already doing a feature's job. Natter Forever names the addon; `when` narrows the conflict to one of
 -- its settings when a feature reads that.
 ---@class CFConflict
 ---@field addon? string
@@ -33,8 +33,13 @@
 ---@field chatPlayers? table<string, CFChatPlayer> the players this character has grouped or whispered with
 
 ---@type CFDatabase
-ChatForeverDB = nil
+NatterForeverDB = nil
 ---@type CFCharacterDatabase
+NatterForeverCharDB = nil
+-- What this addon saved under its first name, Chat Forever; read once by ns.MoveFromChatForever.
+---@type CFDatabase?
+ChatForeverDB = nil
+---@type CFCharacterDatabase?
 ChatForeverCharDB = nil
 
 -- A saved chat line: the rendered text, its colour and when it arrived (Chat/History.lua).
@@ -77,7 +82,7 @@ ChatForeverCharDB = nil
 ---@field ForeverRequire fun(ready: boolean, slash?: table): boolean the shared out-of-date warning, from Core/ForeverRequire.lua
 ---@field Slash { key: string, [integer]: string } the slash words a stopped addon still answers
 ---@field ReportTitle string the localized title shown by ForeverCore's report window
----@field ReportLines fun(): string[] Chat Forever's own lines in the report (Core/Report.lua)
+---@field ReportLines fun(): string[] Natter Forever's own lines in the report (Core/Report.lua)
 ---@field L table<string, string> English phrase to this locale's text; a missing one is the phrase itself
 ---@field db CFDatabase
 ---@field features CFFeature[]
@@ -107,6 +112,7 @@ ChatForeverCharDB = nil
 ---@field Init fun(fn: fun())
 ---@field ImportTweaks fun(db: CFDatabase, source: table<string, any>?): boolean
 ---@field ImportTweaksPlayers fun(char: table, source: table<string, any>?)
+---@field MoveFromChatForever fun(db: table, old: table<string, any>?)
 ---@field core ForeverCoreAddon this addon's shared services: its journal, log and report window
 ---@field Readable fun(value: any): any
 ---@field Usable fun(frame?: Frame): boolean

@@ -77,7 +77,7 @@ function Model.Linkify(text)
 	for _, span in ipairs(found) do
 		local url = span[1]
 		out[#out + 1] = text:sub(at, span[2] - 1)
-		out[#out + 1] = ("%s|Hchatforeverurl:%s|h[%s]|h|r"):format(COLOR, url, url)
+		out[#out + 1] = ("%s|Hnatterforeverurl:%s|h[%s]|h|r"):format(COLOR, url, url)
 		at = span[3] + 1
 	end
 	out[#out + 1] = text:sub(at)
@@ -96,7 +96,7 @@ local function Box()
 	if box then
 		return box
 	end
-	box = CreateFrame("Frame", "ChatForeverURLCopy", UIParent, "BasicFrameTemplateWithInset")
+	box = CreateFrame("Frame", "NatterForeverURLCopy", UIParent, "BasicFrameTemplateWithInset")
 	-- The template's CloseButton runs UIPanelCloseButton_OnClick, which closes it through HideUIPanel: that
 	-- broadcast writes the gamepad frame bookkeeping under this addon's taint and blocks the client's next secure
 	-- gamepad call. This box is our own, so its button hides it directly.
@@ -171,7 +171,7 @@ end
 
 ns.Init(function()
 	if LinkUtil and LinkUtil.RegisterLinkHandler then
-		pcall(LinkUtil.RegisterLinkHandler, "chatforeverurl", Click)
+		pcall(LinkUtil.RegisterLinkHandler, "natterforeverurl", Click)
 	end
 	Chat.Filter(Chat.TEXT_EVENTS, Filter)
 end)

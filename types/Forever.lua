@@ -1,6 +1,6 @@
 ---@meta
 
--- Client members the pinned Retail annotations omit or type differently, only the parts Chat Forever reads.
+-- Client members the pinned Retail annotations omit or type differently, only the parts Natter Forever reads.
 
 -- The label of the game's own Chat Timestamps setting (Settings > Social).
 ---@type string

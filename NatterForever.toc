@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Chat Forever
+## Title: Natter Forever
 ## Notes: Optional chat fixes: short channel names, class colours and levels, item icons, mentions, web links and whisper tabs.
 ## Author: cjber
 ## Version: @project-version@
@@ -7,13 +7,13 @@
 ## IconTexture: Interface\Icons\INV_Letter_15
 ## X-Forever-Icon: Interface\Icons\INV_Letter_15
 ## OptionalDeps: ForeverCore
-## AddonCompartmentFunc: ChatForever_OnAddonCompartmentClick
+## AddonCompartmentFunc: NatterForever_OnAddonCompartmentClick
 ## X-License: GPL-3.0-or-later
 ## X-Website: https://github.com/cjber/chat-forever
 ## X-Donate: https://github.com/sponsors/cjber
 ## X-Forever-Core: v1.18.12
-## SavedVariables: ChatForeverDB
-## SavedVariablesPerCharacter: ChatForeverCharDB
+## SavedVariables: NatterForeverDB
+## SavedVariablesPerCharacter: NatterForeverCharDB
 ## X-Forever-Core-Embed: 1
 
 Locales\enUS.lua

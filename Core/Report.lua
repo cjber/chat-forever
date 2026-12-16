@@ -5,9 +5,9 @@ if ns.broken then
 	return
 end
 
--- Chat Forever's own lines in /chatforever report: settings that differ from today's defaults, and which switched-on
--- features are standing down for another addon. Feature keys rather than their names, so the report reads the same in
--- every locale.
+-- Natter Forever's own lines in /natterforever report: settings that differ from today's defaults, and which
+-- switched-on features are standing down for another addon. Feature keys rather than their names, so the report
+-- reads the same in every locale.
 
 ---@param value any
 ---@return string
@@ -20,7 +20,7 @@ local function Show(value)
 	return tostring(value)
 end
 
--- The report's Chat Forever lines.
+-- The report's Natter Forever lines.
 ---@return string[]
 function ns.ReportLines()
 	local changed, conflicts = {}, {}
