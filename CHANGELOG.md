@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 Pending changes live in `changes/`; the first release writes them into a version section.
 
+## [0.1.3] - 2026-12-16
+
+<!-- forever-core-sync -->
+
+- Ships with the same shared code as your other Forever addons, so they keep working together.
+
 ## [0.1.2] - 2026-12-15
 
 <!-- forever-core-sync -->
