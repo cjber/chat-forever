@@ -1,0 +1,34 @@
+{
+  "input_digest": "de4d695d668996cf5138635c120e8c5a6fb686313250b582eb8873996a3e8d58",
+  "runtime_sha256": "de4d695d668996cf5138635c120e8c5a6fb686313250b582eb8873996a3e8d58",
+  "candidate": "da51a700dd5f22eb97dfc77c71881557c81c4ab479953fc3e782d43ea6d6c76f",
+  "client_build": "1.60.1.71427 (Interface 16001)",
+  "tested_artifact": "source-tree",
+  "source_commit": "47127e57afc178cae9cdc6c544bb544229bf6b4b",
+  "flows": [
+    {
+      "name": "settings",
+      "steps": [
+        "/natterforever"
+      ],
+      "result": "pass"
+    },
+    {
+      "name": "report",
+      "steps": [
+        "sha256:b844f5806a844a1760f6bb75a7a4c386c747fcc35c2eb28c53e2892d9ddcc53e natter-report.lua"
+      ],
+      "result": "pass"
+    }
+  ],
+  "images": [
+    {
+      "url": "https://gist.githubusercontent.com/cjber/2ef17facd03f53f70d9fe3f63a4e751a/raw/3d8b4d6a3816e638791efe2af3cdb29785d0e58f/1-settings.png",
+      "sha256": "3c0668b82f0c38d8a89e62ef18dfe36fd94787bd6e7582977bb2b2529e27abf2"
+    },
+    {
+      "url": "https://gist.githubusercontent.com/cjber/2ef17facd03f53f70d9fe3f63a4e751a/raw/3d8b4d6a3816e638791efe2af3cdb29785d0e58f/2-report.png",
+      "sha256": "5a836ba2041beda44f35d63f6c7f8b95626883ffe9efbc14771576328b645848"
+    }
+  ]
+}
