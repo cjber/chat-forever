@@ -24,11 +24,10 @@ local CAP = 500
 local Record = {}
 ns.ChatPlayerRecord = Record
 
--- Wall-clock seconds, so a group time still means something after a reload or a logout. GetTime only exists as a
--- fallback for a client without time().
+-- Wall-clock seconds, so a group time still means something after a reload or a logout.
 ---@return number
 local function Now()
-	return time and time() or GetTime()
+	return time()
 end
 
 ---@param name any

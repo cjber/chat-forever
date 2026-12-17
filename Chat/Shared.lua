@@ -73,11 +73,9 @@ function Chat.ShortName(name)
 	if type(value) ~= "string" or value == "" then
 		return nil
 	end
-	if Ambiguate then
-		local ok, short = pcall(Ambiguate, value, "short")
-		if ok and type(short) == "string" and short ~= "" then
-			return short
-		end
+	local ok, short = pcall(Ambiguate, value, "short")
+	if ok and type(short) == "string" and short ~= "" then
+		return short
 	end
 	return value
 end
@@ -247,8 +245,5 @@ ns.On("PLAYER_ENTERING_WORLD", RegisterWaiting)
 ---@param text string
 ---@return string
 function Chat.Grey(text)
-	if GRAY_FONT_COLOR then
-		return GRAY_FONT_COLOR:WrapTextInColorCode(text)
-	end
-	return "|cff808080" .. text .. "|r"
+	return GRAY_FONT_COLOR:WrapTextInColorCode(text)
 end

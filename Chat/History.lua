@@ -27,20 +27,12 @@ ns.ChatHistory = Model
 -- showing anything a player would scroll back to.
 local CAP = 200
 
--- [line ID] = when the client showed it, for the saved line's time. The client does not expose its own message
--- timestamp through GetMessageInfo.
----@type table<any, number>
-local stamps = {}
-local stamped = 0
-
 -- The divider the client's own Communities chat uses for a date: a line 165 by 8 with three texels of padding, the
 -- shape Blizzard_Communities gives it. Its label follows on the same line.
 ---@return string
 function Model.Divider()
-	if CreateAtlasMarkup then -- art-ok: the client's own chat date line uses this atlas at 165 by 8
-		return CreateAtlasMarkup("communities-chat-date-line", 165, 8, 0, 3)
-	end
-	return ""
+	-- art-ok: the client's own chat date line uses this atlas at 165 by 8
+	return CreateAtlasMarkup("communities-chat-date-line", 165, 8, 0, 3)
 end
 
 -- The newest `CAP` lines, oldest first.
@@ -58,7 +50,7 @@ function Model.Keep(lines)
 end
 
 -- The lines a frame holds now, oldest first, skipping a line that is or contains a secret value and keeping its
--- colours and the time it arrived.
+-- colours.
 ---@param frame ScrollingMessageFrame
 ---@return CFChatHistoryLine[]
 function Model.Read(frame)
@@ -66,7 +58,6 @@ function Model.Read(frame)
 	if not (frame.GetNumMessages and frame.GetMessageInfo) then
 		return lines
 	end
-	local now = time and time() or 0
 	for index = 1, frame:GetNumMessages() do
 		local text, r, g, b, _, _, _, _, eventArgs = frame:GetMessageInfo(index)
 		local body = ns.Readable(text)
@@ -79,13 +70,11 @@ function Model.Read(frame)
 			end
 		end
 		if not secret then
-			local lineID = eventArgs and eventArgs[11]
 			lines[#lines + 1] = {
 				text = body,
 				r = r,
 				g = g,
 				b = b,
-				time = lineID and stamps[lineID] or now,
 			}
 		end
 	end
@@ -110,7 +99,6 @@ function Model.Save()
 			db.chatHistory[name] = #lines > 0 and lines or nil
 		end
 	end
-	stamps, stamped = {}, 0
 end
 
 -- Replay the saved lines above what the client already printed. BackFillMessage puts each line above the frame's
@@ -155,35 +143,12 @@ function Model.Replay()
 	end
 end
 
--- Note when a line arrived, keyed by the client's line ID. The callback changes nothing.
-local function Stamp(_, _, ...)
-	if not ns.Active(KEY) then
-		return
-	end
-	local lineID = select(11, ...)
-	if lineID and lineID ~= 0 then
-		if stamped >= 2000 then
-			stamps, stamped = {}, 0
-		end
-		stamps[lineID] = time and time() or GetTime()
-		stamped = stamped + 1
-	end
-end
-
 ns.On("PLAYER_LOGOUT", Model.Save)
 ns.On("PLAYER_ENTERING_WORLD", function()
-	if C_Timer and C_Timer.After then
-		C_Timer.After(0, Model.Replay)
-	else
-		Model.Replay()
-	end
+	C_Timer.After(0, Model.Replay)
 end)
 ns.OnSettingChanged(KEY, function()
 	if not ns.Active(KEY) and type(NatterForeverCharDB) == "table" then
 		NatterForeverCharDB.chatHistory = nil
 	end
-end)
-
-ns.Init(function()
-	Chat.Filter(Chat.TEXT_EVENTS, Stamp)
 end)

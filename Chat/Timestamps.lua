@@ -21,13 +21,11 @@ ns.Feature({
 	buttonOnly = true,
 	buttonText = "Open",
 	button = function()
-		local id = Settings and Settings.SOCIAL_CATEGORY_ID
-		if ForeverCore and ForeverCore.OpenSettingsPanel then
-			if id then
-				ForeverCore.OpenSettingsPanel(id, TIMESTAMPS_LABEL)
-			else
-				ForeverCore.OpenSettingsPanel()
-			end
+		local id = Settings.SOCIAL_CATEGORY_ID
+		if id then
+			ForeverCore.OpenSettingsPanel(id, TIMESTAMPS_LABEL)
+		else
+			ForeverCore.OpenSettingsPanel()
 		end
 	end,
 })

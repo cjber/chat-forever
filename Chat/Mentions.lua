@@ -135,17 +135,15 @@ function Model.Mark(text, name)
 	if #found == 0 then
 		return nil
 	end
-	local color = NORMAL_FONT_COLOR
 	local out, at = {}, 1
 	for _, span in ipairs(found) do
 		out[#out + 1] = text:sub(at, span[1] - 1)
 		local word = text:sub(span[1], span[2])
-		out[#out + 1] = color and color:WrapTextInColorCode(word) or word
+		out[#out + 1] = NORMAL_FONT_COLOR:WrapTextInColorCode(word)
 		at = span[2] + 1
 	end
 	out[#out + 1] = text:sub(at)
-	local marker = ns.Art and ns.Art.Markup(MARKER, 12) or ""
-	return marker .. " " .. table.concat(out)
+	return ns.Art.Markup(MARKER, 12) .. " " .. table.concat(out)
 end
 
 ---@param text any

@@ -13,12 +13,9 @@
 ---@field buttonOnly? boolean a row that is only this button, with no setting of its own
 ---@field buttonText? string the button's label, "Open" when absent
 
--- Another addon already doing a feature's job. Natter Forever names the addon; `when` narrows the conflict to one of
--- its settings when a feature reads that.
+-- Another addon already doing a feature's job.
 ---@class CFConflict
----@field addon? string
----@field title? string
----@field when? fun(): boolean?
+---@field addon string
 
 ---@class CFDatabase
 ---@field importedFromTweaks? boolean the settings were copied from Tweaks Forever once
@@ -42,13 +39,12 @@ ChatForeverDB = nil
 ---@type CFCharacterDatabase?
 ChatForeverCharDB = nil
 
--- A saved chat line: the rendered text, its colour and when it arrived (Chat/History.lua).
+-- A saved chat line: the rendered text and its colour (Chat/History.lua).
 ---@class CFChatHistoryLine
 ---@field text string
 ---@field r number
 ---@field g number
 ---@field b number
----@field time number
 
 -- One player this character has grouped or whispered with (Chat/PlayerRecord.lua), keyed by the case-folded short
 -- name. Nothing here is sent to other players.
@@ -71,7 +67,6 @@ ChatForeverCharDB = nil
 ---@field icon Texture
 ---@field text FontString
 ---@field highlight Texture the client's own bag list selection highlight
----@field item CFChatBagItem?
 
 ---@class CFArt
 ---@field Markup fun(atlas: string, height: number): string
@@ -97,7 +92,6 @@ ChatForeverCharDB = nil
 ---@field ChatHistory CFChatHistory
 ---@field ChatPlayerRecord CFChatPlayerRecord
 ---@field ChatWhisperTabs CFChatWhisperTabs
----@field ChatWhisperUnread CFChatWhisperUnread
 ---@field ChatLastGrouped CFChatLastGrouped
 ---@field ChatPlayerCard CFChatPlayerCard
 ---@field ChatBagLinks CFChatBagLinks

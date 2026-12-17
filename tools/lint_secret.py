@@ -13,8 +13,7 @@ except ModuleNotFoundError:
     from forever_tools import readable as secret
     from typecheck_coverage import runtime_files
 
-# Model.NpcId (Quests/QuestProgress.lua) returns nil for a GUID canaccessvalue refuses, so it guards its argument.
-POLICY = secret.Policy(guards=frozenset({"Readable", "NpcId"}))
+POLICY = secret.Policy(guards=frozenset({"Readable"}))
 
 
 def check(source: str) -> list[tuple[int, str]]:

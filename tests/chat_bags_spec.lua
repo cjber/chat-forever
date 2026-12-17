@@ -11,7 +11,6 @@ local shift = false
 local sent
 local icons = {}
 local bagReads = 0
-local callbacks = {}
 local secured = {}
 
 -- The bags: backpack 0, bag 1 and bag 2. Mithril Bar is in two places and must list once.
@@ -294,10 +293,7 @@ local env = setmetatable({
 		},
 	},
 	EventRegistry = {
-		RegisterCallback = function(_, event, fn)
-			callbacks[event] = callbacks[event] or {}
-			callbacks[event][#callbacks[event] + 1] = fn
-		end,
+		RegisterCallback = function() end,
 	},
 	ChatFrameUtil = {},
 	CHAT_FRAMES = { "ChatFrame1" },
@@ -551,14 +547,5 @@ local whisperState = ns.ChatBagLinks.State(whisperFrame.editBox)
 assert(whisperState and whisperState.frame:IsShown(), "a temporary whisper window gets the list too")
 chatFrame.editBox:TypeAt("[mith", 5)
 assert(not whisperState.frame:IsShown(), "opening another box's list closes the first")
-
--- No ForeverCore.Art: an older core leaves the list closed rather than drawing rows without their icon.
-local art = env.ForeverCore.Art
-env.ForeverCore.Art = nil
-chatFrame.editBox:TypeAt("[mith", 5)
-assert(not State().frame:IsShown(), "a core without Art.CooldownIcon leaves the list closed")
-env.ForeverCore.Art = art
-chatFrame.editBox:TypeAt("[mith", 5)
-assert(State().frame:IsShown(), "the list comes back with the helper")
 
 print("chat bags: ok")

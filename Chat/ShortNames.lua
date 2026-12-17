@@ -100,9 +100,7 @@ function Model.Queue(frame, lineID, shown, short)
 	pending[#pending + 1] = { frame = frame, lineID = lineID, shown = shown, short = short }
 	if not scheduled then
 		scheduled = true
-		if C_Timer and C_Timer.After then
-			C_Timer.After(0, Model.Flush)
-		end
+		C_Timer.After(0, Model.Flush)
 	end
 end
 
