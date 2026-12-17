@@ -14,10 +14,34 @@ icons before links and gives each whisper its own tab, among other fixes. Every 
 under Options > AddOns > Natter Forever.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png" width="760" alt="The chat window with short channel names, class-coloured names and item icons">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png" width="470" alt="The chat window with short channel names, class-coloured names and item icons">
 </p>
 
 <p align="center">Short channel names, names in class colours and an icon before each item link.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/whispers.png" width="470" alt="A whisper tab showing an unread count">
+</p>
+
+<p align="center">Each person who whispers you gets a tab with an unread count.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/playercard.png" width="470" alt="The player card over a name in chat, showing race, class and whisper count">
+</p>
+
+<p align="center">Hover a name for their level, race, class and how many whispers you have exchanged.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/bagpicker.png" width="470" alt="The bag item picker listing matching items under the chat box">
+</p>
+
+<p align="center">Type [ and a few letters to link an item from your bags.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/weblink.png" width="480" alt="The copy box open on a web address from chat">
+</p>
+
+<p align="center">Click a web link to copy it.</p>
 
 ## Features
 
