@@ -2,10 +2,6 @@ Natter Forever adds optional fixes to the game's own chat window: short channel 
 
 If you run Prat 3.0, Chattynator or WIM, an option that does the same job greys out and names that addon, so the two never fight.
 
-Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
-
-[![Join me on Discord](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
-
 ![The chat window with short channel names, class-coloured names with levels, item icons, a folded repeat and a web link](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png)
 
 Trade and guild lines with short channel names, each name in its class colour with the level after it, and an icon before every item link.
@@ -79,6 +75,10 @@ For help, ideas and each day's release notes, join [cjber's Workshop on Discord]
 Thanks to Mouchoir and everyone who reported a bug or asked for a feature.
 
 <!-- forever-credits:end -->
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help and each day's release notes, [join me on Discord](https://discord.gg/FpHugGxRJY).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
 
 Source code and issues: [github.com/cjber/natter-forever](https://github.com/cjber/natter-forever). Licence: GPL-3.0-or-later.
 
