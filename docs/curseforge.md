@@ -26,7 +26,7 @@ Type `[` and a few letters in a chat box to pick an item from your bags and link
 
 All options sit on one page under Options > AddOns, grouped under three headings.
 
-These images are generated previews of the Natter Forever UI.
+The first image is a generated preview of the Natter Forever UI. The others are captures from the game client.
 
 ## Features
 
