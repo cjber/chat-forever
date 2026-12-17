@@ -3,7 +3,7 @@
   "producers": [
     {
       "source": "Chat/WebLinks.lua",
-      "sha256": "be31dce702ed0176d519e62208a8cdd6290f8cd2676ca2e690f4bf67077daf75",
+      "sha256": "72cfa26ddd1d94594aa486edb0bdc8f26bb47accf95267dbceb99ad364bd23d9",
       "review": "Read Box, Copy and the filter. The copy box's title is the template's TitleText (GameFontNormal) or, without one, our own font string created with GameFontNormal. The hint below the edit box is created with GameFontDisableSmall and SetText is called once with the Escape phrase. Neither text is set again. The address shown in the edit box is dynamic and excluded.",
       "bindings": [
         {
