@@ -14,10 +14,10 @@ icons before links and gives each whisper its own tab, among other fixes. Every 
 under Options > AddOns > Natter Forever.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png" width="470" alt="The chat window with short channel names, class-coloured names and item icons">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/lead.png" width="470" alt="The chat window with short channel names, class-coloured names, item icons, a folded repeat, a mention, a web link and a whisper tab with an unread count">
 </p>
 
-<p align="center">Short channel names, names in class colours and an icon before each item link.</p>
+<p align="center">Generated preview: short channel names, class colours with levels, item icons, a repeat folded to x3, a marked mention, a web link and an unread whisper count.</p>
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/whispers.png" width="470" alt="A whisper tab showing an unread count">

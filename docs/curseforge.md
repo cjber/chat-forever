@@ -2,9 +2,9 @@ Natter Forever adds optional fixes to the game's own chat window: short channel 
 
 If you run Prat 3.0, Chattynator or WIM, an option that does the same job greys out and names that addon, so the two never fight.
 
-![The chat window with short channel names, class-coloured names with levels, item icons, a folded repeat and a web link](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png)
+![The chat window with short channel names, class colours, item icons, a folded repeat, a web link and a whisper count](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/lead.png)
 
-Trade and guild lines with short channel names, each name in its class colour with the level after it, and an icon before every item link.
+Generated preview: short channel names, each name in its class colour with the level after it, an icon before every item link, a repeat folded to x3, a marked mention, a web link and an unread count on the Telyra tab.
 
 ![The copy box open on a web address from chat](https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/weblink.png)
 
@@ -26,7 +26,7 @@ Type `[` and a few letters in a chat box to pick an item from your bags and link
 
 All options sit on one page under Options > AddOns, grouped under three headings.
 
-These images are captures from the game client.
+The first image is a generated preview of the Natter Forever UI. The others are captures from the game client.
 
 ## Features
 
