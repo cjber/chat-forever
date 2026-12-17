@@ -9,8 +9,9 @@ licence, and whether any of it reaches the zip players install. The addon itself
 |---|---|---|---|
 | [ForeverCore](https://github.com/cjber/forever-core) | The settings page chrome, the report and issue windows, the error journal and the shared startup warning; embedded under `Libs/ForeverCore/` at package time with its own licence | `tools/forever-core.txt` | GPL-3.0-or-later |
 
-The addon's own Lua, its icon (`Interface\Icons\INV_Letter_15`, the client's own file) and its locale files are its
-own work.
+The addon's own Lua and locale files are its own work, as is its icon (`media/icon.svg`, drawn for the addon and
+rendered to `media/icon-400.png` and `media/Icon.tga` by the family's `render_icon.py`). The in-game identity icon
+(`Interface\Icons\INV_Letter_15`) is the client's own file.
 
 ## Read in game, never bundled
 
@@ -34,6 +35,7 @@ Credit for the reports and requests behind the addon.
 
 | Who | What | Notes |
 |---|---|---|
+| [Mouchoir](https://github.com/Mouchoir) | Fixed the chat options' login errors | GitHub; code, tweaks-forever PR #552, before the chat options moved here |
 
 ## Inspired by
 
@@ -41,3 +43,6 @@ Credit for the addons and projects an idea came from.
 
 | Who | What | Notes |
 |---|---|---|
+| [Prat 3.0](https://www.curseforge.com/wow/addons/prat-3-0) | Short channel names | Idea only, no code copied |
+| [Prat 3.0](https://www.curseforge.com/wow/addons/prat-3-0) | Class colours and levels on names | Idea only, no code copied |
+| [Prat 3.0](https://www.curseforge.com/wow/addons/prat-3-0) | Web links you can copy | Idea only, no code copied |

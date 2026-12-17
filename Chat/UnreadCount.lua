@@ -20,9 +20,7 @@ ns.Feature({
 	conflicts = { { addon = "WIM" }, { addon = "Prat-3.0" } },
 })
 
----@class CFChatWhisperUnread
 local Model = {}
-ns.ChatWhisperUnread = Model
 
 -- [frame] = whispers received since its tab was last selected. Only a window that is not the dock's selected one
 -- keeps a count, so the number is always about something the player has not read yet.

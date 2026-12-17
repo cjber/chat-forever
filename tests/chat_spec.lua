@@ -40,7 +40,9 @@ local function Widget(kind, name, parent, template)
 	function widget.SetSize() end
 	function widget.SetFrameStrata() end
 	function widget.SetClampedToScreen() end
-	function widget.SetPoint() end
+	function widget:SetPoint()
+		self.points = (self.points or 0) + 1
+	end
 	function widget.SetHeight() end
 	function widget.SetAutoFocus() end
 	function widget:HighlightText()
@@ -210,9 +212,6 @@ local env = setmetatable({
 		end,
 	},
 	GetTime = function()
-		return now
-	end,
-	time = function()
 		return now
 	end,
 	C_Item = {
@@ -681,6 +680,7 @@ end
 assert(editBox and editBox.text == "https://example.com", "the copy box shows the address")
 assert(editBox.highlighted and editBox.focused, "the address is selected and focused")
 assert(box and box.shown and env.escaped == box, "the box is shown and Escape closes it")
+assert(box.points and box.points > 0, "the copy box is anchored, so it draws")
 -- The template's own close button hides the box directly, never through HideUIPanel.
 assert(box.CloseButton, "the copy box owns the template's close button")
 box.CloseButton.scripts.OnClick(box.CloseButton)
@@ -690,7 +690,7 @@ assert(not box.shown, "the close button hides the copy box")
 local history = ns.ChatHistory
 local many = {}
 for lineIndex = 1, 250 do
-	many[lineIndex] = { text = tostring(lineIndex), r = 1, g = 1, b = 1, time = lineIndex }
+	many[lineIndex] = { text = tostring(lineIndex), r = 1, g = 1, b = 1 }
 end
 local kept = history.Keep(many)
 assert(#kept == 200 and kept[1].text == "51" and kept[200].text == "250", "the newest 200 lines are kept")
@@ -702,7 +702,6 @@ readable = false
 env.canaccessvalue = function(value)
 	return value ~= "secret"
 end
-now = 500
 db.chatHistory = true
 docked = { saveFrame }
 Fire("CHAT_MSG_SAY", saveFrame, "first", "Alice", "", "", "", "", 0, 0, "", 0, 21)
@@ -712,7 +711,6 @@ local saved = env.NatterForeverCharDB.chatHistory.ChatFrame4
 assert(#saved == 2, "the secret line is not saved")
 assert(saved[1].text == "first" and saved[2].text == "second", "saved lines keep their order")
 assert(saved[1].r == 0.1 and saved[1].g == 0.2 and saved[1].b == 0.3, "saved lines keep their colour")
-assert(saved[1].time == 500 and saved[2].time == 500, "saved lines keep the time they arrived")
 db.chatHistory = false
 history.Save()
 env.NatterForeverCharDB.chatHistory = nil
@@ -724,8 +722,8 @@ replayFrame:AddMessage("login", 0.9, 0.9, 0.9, 5, 6, 7, "CHAT_MSG_SYSTEM", { [11
 docked = { replayFrame }
 env.NatterForeverCharDB.chatHistory = {
 	ChatFrame4 = {
-		{ text = "older", r = 1, g = 0, b = 0, time = 1 },
-		{ text = "newer", r = 0, g = 1, b = 0, time = 2 },
+		{ text = "older", r = 1, g = 0, b = 0 },
+		{ text = "newer", r = 0, g = 1, b = 0 },
 	},
 }
 db.chatHistory = true
@@ -754,7 +752,7 @@ assert(opened and opened[1] == 42 and opened[2] == "Chat Timestamps", "the row o
 db.chatHistory = false
 local offFrame = Frame("ChatFrame4")
 docked = { offFrame }
-env.NatterForeverCharDB.chatHistory = { ChatFrame4 = { { text = "older", r = 1, g = 0, b = 0, time = 1 } } }
+env.NatterForeverCharDB.chatHistory = { ChatFrame4 = { { text = "older", r = 1, g = 0, b = 0 } } }
 setfenv(assert(loadfile("Chat/History.lua")), env)("NatterForever", ns)
 ns.ChatHistory.Replay()
 assert(#offFrame.messages == 0, "history off replays nothing")

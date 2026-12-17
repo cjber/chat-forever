@@ -3,7 +3,7 @@
   "producers": [
     {
       "source": "Chat/WebLinks.lua",
-      "sha256": "be31dce702ed0176d519e62208a8cdd6290f8cd2676ca2e690f4bf67077daf75",
+      "sha256": "72cfa26ddd1d94594aa486edb0bdc8f26bb47accf95267dbceb99ad364bd23d9",
       "review": "Read Box, Copy and the filter. The copy box's title is the template's TitleText (GameFontNormal) or, without one, our own font string created with GameFontNormal. The hint below the edit box is created with GameFontDisableSmall and SetText is called once with the Escape phrase. Neither text is set again. The address shown in the edit box is dynamic and excluded.",
       "bindings": [
         {
@@ -20,7 +20,7 @@
     },
     {
       "source": "Chat/BagLinks.lua",
-      "sha256": "638d58639d718bd0b0b78da87dc8016fdcd8c0d470f677854fa4151904706688",
+      "sha256": "43fe86104757161f9072282d7b2e6f6eea4e7161b6de1bf9b8d4def5c6532d09",
       "review": "Read List, Draw and the selection callbacks. The list's title is created with GameFontNormalSmall and SetText is called once with the bags phrase. Row names are item data and are coloured by quality, not bound here. The eight rows' text uses GameFontHighlight but shows dynamic item names only.",
       "bindings": [
         {

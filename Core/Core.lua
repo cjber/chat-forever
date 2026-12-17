@@ -35,8 +35,7 @@ local byKey = {}
 local conflicted = {}
 local pending, ready = {}, false
 
--- Declare a feature. A conflict is { addon = folder name, title = shown name, when = optional check of that addon's
--- own setting }; with no `when`, the addon being loaded is the conflict.
+-- Declare a feature. A conflict is { addon = folder name }, the addon already doing the feature's job.
 ---@param feature CFFeature
 function ns.Feature(feature)
 	assert(not byKey[feature.key], "duplicate feature " .. feature.key)
@@ -45,19 +44,13 @@ function ns.Feature(feature)
 	byKey[feature.key] = feature
 end
 
----@param conflict CFConflict
----@return boolean?
-local function Applies(conflict)
-	return not conflict.when or conflict.when()
-end
-
 ---@param feature CFFeature
 ---@return string?
 local function FindConflict(feature)
 	for _, conflict in ipairs(feature.conflicts) do
 		local addon = conflict.addon
-		if (not addon or C_AddOns.IsAddOnLoaded(addon)) and Applies(conflict) then
-			return conflict.title or (addon and C_AddOns.GetAddOnMetadata(addon, "Title")) or addon
+		if C_AddOns.IsAddOnLoaded(addon) then
+			return C_AddOns.GetAddOnMetadata(addon, "Title") or addon
 		end
 	end
 end

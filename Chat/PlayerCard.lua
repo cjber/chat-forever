@@ -85,7 +85,7 @@ local function Identity(name, eventArgs)
 	if type(localizedClass) ~= "string" or localizedClass == "" then
 		return nil
 	end
-	local level = ns.ChatClassLevels and ns.ChatClassLevels.Level(name)
+	local level = ns.ChatClassLevels.Level(name)
 	return level, localizedRace, localizedClass, englishClass
 end
 

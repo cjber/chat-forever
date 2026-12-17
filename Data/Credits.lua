@@ -3,6 +3,12 @@
 local _, ns = ...
 
 ns.Credits = {
-	players = {},
-	inspired = {},
+	players = {
+		{ name = "Mouchoir", what = "Fixed the chat options' login errors" },
+	},
+	inspired = {
+		{ name = "Prat 3.0", what = "Short channel names" },
+		{ name = "Prat 3.0", what = "Class colours and levels on names" },
+		{ name = "Prat 3.0", what = "Web links you can copy" },
+	},
 }

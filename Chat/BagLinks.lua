@@ -274,16 +274,10 @@ local function List(editBox)
 	return state
 end
 
--- Draw the list of matches above the edit box. The icon frame is ForeverCore's, which arrived in core 1.9.0: on an
--- older core the list stays closed rather than showing rows without the icon this option promises.
+-- Draw the list of matches above the edit box.
 ---@param editBox EditBox
 ---@param results CFChatBagItem[]
 local function Draw(editBox, results)
-	local art = ForeverCore and ForeverCore.Art
-	if not (type(art) == "table" and type(art.CooldownIcon) == "function") then
-		Hide(editBox)
-		return
-	end
 	local state = List(editBox)
 	if showing and showing ~= editBox then
 		Hide(showing)
@@ -294,12 +288,11 @@ local function Draw(editBox, results)
 	local width = state.title:GetStringWidth() + PAD * 2
 	for position, item in ipairs(results) do
 		local row = state.rows[position]
-		row.item = item
 		row.text:SetText(item.name)
 		local r, g, b = Quality(item.quality)
 		row.text:SetTextColor(r, g, b)
 		if item.icon then
-			art.CooldownIcon(row.icon, item.icon, ICON_SIZE)
+			ForeverCore.Art.CooldownIcon(row.icon, item.icon, ICON_SIZE)
 		else
 			row.icon:SetTexture(nil) -- art-ok: clearing the icon when the item has none
 		end

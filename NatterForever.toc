@@ -4,7 +4,7 @@
 ## Author: cjber
 ## Version: @project-version@
 ## Category: Chat
-## IconTexture: Interface\Icons\INV_Letter_15
+## IconTexture: Interface\AddOns\NatterForever\media\Icon
 ## X-Forever-Icon: Interface\Icons\INV_Letter_15
 ## OptionalDeps: ForeverCore
 ## AddonCompartmentFunc: NatterForever_OnAddonCompartmentClick

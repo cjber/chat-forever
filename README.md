@@ -1,13 +1,47 @@
+<p align="center"><img src="https://raw.githubusercontent.com/cjber/natter-forever/main/media/icon-400.png" width="96" alt=""></p>
+
 <h1 align="center">Natter Forever</h1>
 
 <p align="center">
-Optional chat fixes for WoW: Forever that look like they came with the game.<br>
+Optional fixes for the WoW: Forever chat window, each one off until you turn it on.<br>
 <a href="https://github.com/cjber/natter-forever/actions/workflows/ci.yml"><img src="https://github.com/cjber/natter-forever/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://github.com/cjber/natter-forever/releases/latest"><img src="https://img.shields.io/github/v/release/cjber/natter-forever" alt="Latest release"></a>
+<br><br><a href="https://github.com/sponsors/cjber"><img src="docs/github-sponsors-button.png" alt="Sponsor me on GitHub"></a> <a href="https://ko-fi.com/cjber"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
 </p>
 
-Natter Forever changes the chat window only where you ask it to. Every option is off until you turn it on under
-Options > AddOns > Natter Forever.
+Natter Forever works on the game's own chat window. It shortens channel names, colours names by class, puts item
+icons before links and gives each whisper its own tab, among other fixes. Every option is off until you turn it on
+under Options > AddOns > Natter Forever.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/chat.png" width="470" alt="The chat window with short channel names, class-coloured names and item icons">
+</p>
+
+<p align="center">Short channel names, names in class colours and an icon before each item link.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/whispers.png" width="470" alt="A whisper tab showing an unread count">
+</p>
+
+<p align="center">Each person who whispers you gets a tab with an unread count.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/playercard.png" width="470" alt="The player card over a name in chat, showing race, class and whisper count">
+</p>
+
+<p align="center">Hover a name for their level, race, class and how many whispers you have exchanged.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/bagpicker.png" width="470" alt="The bag item picker listing matching items under the chat box">
+</p>
+
+<p align="center">Type [ and a few letters to link an item from your bags.</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/cjber/natter-forever/main/docs/screenshots/weblink.png" width="480" alt="The copy box open on a web address from chat">
+</p>
+
+<p align="center">Click a web link to copy it.</p>
 
 ## Features
 
@@ -57,7 +91,7 @@ Natter Forever stands down for the addons that already do the same job, and name
 
 The bag item picker has no conflict: Prat completes player names and commands, not bag items, so the two run together.
 
-<div align="center">
+<!-- forever-family:start -->
 
 ## The Forever addons
 
@@ -78,7 +112,7 @@ Bug reports, feature requests and pull requests are welcome on each addon's GitH
 
 For help, ideas and each day's release notes, join [cjber's Workshop on Discord](https://discord.gg/FpHugGxRJY).
 
-</div>
+<!-- forever-family:end -->
 
 ## Development
 
@@ -94,7 +128,7 @@ checks plus LuaLS, the client simulator, actionlint, zizmor and gitleaks.
 
 <!-- forever-credits:start -->
 
-Thanks to everyone who reports a bug or asks for a feature.
+Thanks to Mouchoir and everyone who reported a bug or asked for a feature.
 
 <!-- forever-credits:end -->
 

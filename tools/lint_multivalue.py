@@ -12,7 +12,7 @@ except ModuleNotFoundError:
     from forever_tools.lua import LuaSyntaxError
     from typecheck_coverage import runtime_files
 
-__all__ = ["LuaSyntaxError", "Parser", "check", "main"]
+__all__ = ["LuaSyntaxError", "Parser", "main"]
 
 # Client functions and widget methods that return several values, called bare, through a namespace
 # (C_Item.GetItemInfo) or as a method. As a final argument their extra values fill the callee's next
@@ -33,10 +33,6 @@ RULES = multivalue.Rules(multi_return=MULTI_RETURN, spread_select=True)
 class Parser(multivalue.Parser):
     def __init__(self, source: str):
         super().__init__(source, RULES)
-
-
-def check(source: str) -> list[tuple[int, str]]:
-    return multivalue.check(source, RULES)
 
 
 def main() -> int:

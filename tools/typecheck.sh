@@ -48,6 +48,8 @@ python3 tools/check_editorconfig.py
 # locale is at 100%, so adding an English string means translating it in the same change.
 python3 tools/check_locales.py --release
 python3 -m tools.phrases --check
+python3 tools/check_family.py
+python3 tools/check_store_page.py
 # --no-luals (gate --changed): the checks above run, and the whole-repo LuaLS run is left to CI.
 if [ "$run_luals" = 0 ]; then
     echo "typecheck: LuaLS left to CI (--no-luals)"
