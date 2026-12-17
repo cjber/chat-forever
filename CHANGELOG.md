@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 Pending changes live in `changes/`; the first release writes them into a version section.
 
+## [0.1.4] - 2026-12-17
+
+### Changed
+
+- **Chat Forever is now Natter Forever.** Another addon already used the name, the folder and the saved settings name, so the two could not be installed together. Everything else is the same. Delete the old `ChatForever` folder when you install this one. Settings carry over when the old addon's saved variables are still loaded; otherwise the chat options from Tweaks Forever are copied as before. The slash command is now `/natterforever`.
+
+### Fixed
+
+- **Clicking a web link in chat opens its copy box.** The box was shown with no place on screen, so it never appeared.
+
 ## [0.1.3] - 2026-12-16
 
 <!-- forever-core-sync -->
